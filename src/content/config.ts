@@ -45,9 +45,31 @@ const friendsCollection = defineCollection({
   }),
 })
 
+const roboticsCollection = defineCollection({
+  type: 'content',
+  schema: z.object({
+    title: z.string(),
+    date: z.date(),
+    summary: z.string(),
+    topics: z.array(z.string()),
+    cover: z
+      .object({
+        src: z.string(),
+        alt: z.string(),
+        width: z.number().int().positive(),
+        height: z.number().int().positive(),
+        credit: z.string(),
+        source: z.string().url(),
+        license: z.object({ name: z.string(), url: z.string().url() }),
+      })
+      .optional(),
+  }),
+})
+
 export const collections = {
   posts: postsCollection,
   projects: projectsCollection,
   spec: specCollection,
   friends: friendsCollection,
+  robotics: roboticsCollection,
 }

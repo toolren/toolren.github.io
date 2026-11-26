@@ -88,6 +88,11 @@
       "icon": "icon-archive"
     },
     {
+      "name": "机器人前沿",
+      "link": "/robotics",
+      "icon": "icon-file-list"
+    },
+    {
       "name": "项目",
       "link": "/projects",
       "icon": "icon-flask"
