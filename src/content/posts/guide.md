@@ -7,6 +7,7 @@ category: 教程
 tags: [Astro, Gyoza]
 
 draft: true
+hideFromHome: true
 ---
 
 ## 前置条件

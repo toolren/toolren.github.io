@@ -12,6 +12,7 @@ const postsCollection = defineCollection({
     tags: z.array(z.string()).default([]),
     comments: z.boolean().default(true),
     draft: z.boolean().default(false),
+    hideFromHome: z.boolean().default(false),
     sticky: z.number().default(0),
   }),
 })
@@ -51,18 +52,15 @@ const roboticsCollection = defineCollection({
     title: z.string(),
     date: z.date(),
     summary: z.string(),
-    topics: z.array(z.string()),
-    cover: z
-      .object({
-        src: z.string(),
-        alt: z.string(),
-        width: z.number().int().positive(),
-        height: z.number().int().positive(),
-        credit: z.string(),
-        source: z.string().url(),
-        license: z.object({ name: z.string(), url: z.string().url() }),
-      })
-      .optional(),
+    cover: z.object({
+      src: z.string(),
+      alt: z.string(),
+      width: z.number().int().positive(),
+      height: z.number().int().positive(),
+      credit: z.string(),
+      source: z.string().url(),
+      license: z.object({ name: z.string(), url: z.string().url() }),
+    }),
   }),
 })
 

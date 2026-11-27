@@ -1,0 +1,36 @@
+---
+import type { MarkdownHeading } from 'astro'
+
+interface Props {
+  sections: { heading: MarkdownHeading; papers: MarkdownHeading[] }[]
+}
+
+const { sections } = Astro.props
+---
+
+<ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
+  {
+    sections.map(({ heading, papers }) => (
+      <li>
+        <a
+          class="block rounded-sm pb-1 text-sm font-semibold leading-relaxed underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+          href={`#${heading.slug}`}
+        >
+          {heading.text}
+        </a>
+        <ul class="space-y-1">
+          {papers.map(({ slug, text }) => (
+            <li>
+              <a
+                class="block rounded-sm py-1 text-sm leading-relaxed text-secondary underline-offset-4 hover:text-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+                href={`#${slug}`}
+              >
+                {text}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </li>
+    ))
+  }
+</ul>

@@ -2,6 +2,7 @@
 import type { GetStaticPaths, MarkdownHeading } from 'astro'
 import { getCollection } from 'astro:content'
 import MarkdownWrapper from '@/components/MarkdownWrapper.astro'
+import IssueOutlineLinks from '@/components/robotics/IssueOutlineLinks.astro'
 import MarkdownLayout from '@/layouts/MarkdownLayout.astro'
 
 export const getStaticPaths = (async () => {
@@ -10,7 +11,7 @@ export const getStaticPaths = (async () => {
 }) satisfies GetStaticPaths
 
 const { issue } = Astro.props
-const { title, summary, date, topics } = issue.data
+const { title, summary, date } = issue.data
 const { Content, headings } = await issue.render()
 const issueDate = date.toISOString().slice(0, 10)
 const sections: { heading: MarkdownHeading; papers: MarkdownHeading[] }[] = []
@@ -22,6 +23,8 @@ for (const heading of headings) {
     sections.at(-1)?.papers.push(heading)
   }
 }
+
+const paperSections = sections.filter(({ papers }) => papers.length > 0)
 ---
 
 <MarkdownLayout
@@ -31,60 +34,41 @@ for (const heading of headings) {
   mdDescription="机器人前沿论文周报"
   mdSlug={`/robotics/${issue.slug}`}
 >
-  <div class="mx-auto max-w-[1120px] px-4 py-10 md:px-8 md:py-16">
-    <header class="space-y-4 border-b border-primary pb-8">
-      <a
-        class="inline-flex items-center gap-2 text-sm text-secondary hover:text-accent"
-        href="/robotics"
-      >
-        <i class="iconfont icon-arrow-left" aria-hidden="true"></i>
-        机器人前沿论文
-      </a>
-      <div class="space-y-3">
-        <time class="block font-mono text-sm text-secondary" datetime={issueDate}>{issueDate}</time>
-        <h1 class="max-w-[52rem] text-3xl font-bold leading-tight md:text-5xl">{title}</h1>
-        <p class="max-w-[46rem] leading-relaxed text-secondary">{summary}</p>
+  <div class="mx-auto max-w-[1120px] px-5 pb-16 pt-8 md:px-8 md:pb-24 md:pt-12">
+    <header class="space-y-3 border-b border-primary pb-5 md:pb-6">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-secondary">
+        <a
+          class="inline-flex items-center gap-2 rounded-sm underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+          href="/robotics"
+        >
+          <i class="iconfont icon-arrow-left" aria-hidden="true"></i>
+          机器人前沿
+        </a>
+        <time class="tabular-nums" datetime={issueDate}>{issueDate}</time>
       </div>
-      <ul class="flex flex-wrap gap-2 text-sm" aria-label="本期主题">
-        {topics.map((topic) => <li class="rounded-full bg-secondary px-3 py-1">{topic}</li>)}
-      </ul>
+      <h1 class="max-w-[52rem] text-balance text-3xl font-bold leading-tight md:text-5xl">
+        {title}
+      </h1>
     </header>
 
-    <div class="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_240px] lg:gap-12">
+    <div class="mt-4 grid gap-6 lg:mt-8 lg:grid-cols-[minmax(0,1fr)_224px] lg:gap-12">
       {
-        sections.length > 0 && (
+        paperSections.length > 0 && (
           <nav
             aria-label="本期目录"
-            class="rounded-xl border border-primary bg-secondary p-4 lg:sticky lg:top-24 lg:col-start-2 lg:row-start-1 lg:max-h-[calc(100dvh-7.5rem)] lg:self-start lg:overflow-y-auto"
+            class="min-w-0 border-b border-primary lg:sticky lg:top-24 lg:col-start-2 lg:row-start-1 lg:max-h-[calc(100dvh-7.5rem)] lg:self-start lg:overflow-y-auto lg:border-b-0 lg:border-l lg:pl-5"
           >
-            <details open>
-              <summary class="cursor-pointer font-semibold">本期目录</summary>
-              <ul class="mt-3 grid gap-x-4 gap-y-2 sm:grid-cols-2 lg:grid-cols-1">
-                {sections.map(({ heading, papers }) => (
-                  <li>
-                    <a
-                      class="block rounded-md px-2 py-1.5 text-sm font-semibold leading-relaxed hover:bg-primary hover:text-accent focus-visible:underline"
-                      href={`#${heading.slug}`}
-                    >
-                      {heading.text}
-                    </a>
-                    {papers.length > 0 && (
-                      <ul class="ml-2 border-l border-primary pl-2">
-                        {papers.map(({ slug, text }) => (
-                          <li>
-                            <a
-                              class="block rounded-md px-2 py-1.5 text-sm leading-relaxed text-secondary hover:bg-primary hover:text-accent focus-visible:underline"
-                              href={`#${slug}`}
-                            >
-                              {text}
-                            </a>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </li>
-                ))}
-              </ul>
+            <div class="issue-outline-desktop hidden lg:block">
+              <p class="mb-4 font-semibold">本期目录</p>
+              <IssueOutlineLinks sections={paperSections} />
+            </div>
+            <details class="lg:hidden">
+              <summary class="min-h-11 cursor-pointer rounded-sm py-3 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">
+                本期目录
+              </summary>
+              <div class="pb-4 pt-2">
+                <IssueOutlineLinks sections={paperSections} />
+              </div>
             </details>
           </nav>
         )
@@ -127,15 +111,20 @@ for (const heading of headings) {
     border-block-start: 1px solid rgb(var(--color-border-primary));
   }
 
-  :global(.issue-body h2:first-of-type) {
-    margin-block-start: 2rem;
+  :global(.issue-body h2:first-child) {
+    margin-block-start: 0;
+    padding-block-start: 0;
+    border-block-start: 0;
+  }
+
+  :global(.issue-body.markdown h2:first-child .heading-anchor) {
+    inset-block-start: 0;
   }
 
   :global(.issue-body h3) {
     margin-block: 2.25rem 0.75rem;
-    padding-inline-start: 0.75rem;
-    border-inline-start: 3px solid rgb(var(--color-accent) / 0.6);
     line-height: 1.4;
+    text-wrap: balance;
   }
 
   :global(.issue-body h4) {
@@ -165,5 +154,10 @@ for (const heading of headings) {
 
   :global(.issue-body .paper-figure figcaption) {
     line-height: 1.6;
+  }
+
+  :global(.issue-body :is(p, li, figcaption) a) {
+    color: inherit;
+    text-decoration: underline;
   }
 </style>
