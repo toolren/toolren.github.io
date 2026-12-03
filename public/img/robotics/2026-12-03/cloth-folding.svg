@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+<title id="title">折衣策略用了多少次真机训练？</title>
+<desc id="desc">ReCal-VLA 用 44 次真机训练，成功率 84%。固定混合用 80 次，成功率 84%。纯真机训练用 160 次，成功率 86%。每组另评 50 次。</desc>
+<rect width="1200" height="675" fill="#f5f3ed"/>
+<g font-family="system-ui, 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" fill="#193734">
+<text x="76" y="80" font-size="24" fill="#366c65">机器人前沿论文周报　 /　 2026.12.03</text>
+<text x="73" y="167" font-size="53" font-weight="700">折衣策略用了多少次真机训练？</text>
+<text x="77" y="227" font-size="24">双臂折 T 恤 · 训练 10 轮 · 每组另做 50 次真机评估</text>
+<text x="304" y="308" font-size="20" fill="#47655e">真机训练回合数</text><text x="1033" y="308" text-anchor="middle" font-size="20" fill="#47655e">评估成功率</text>
+<path d="M76 326H1124" stroke="#b6c6bd"/>
+<text x="76" y="385" font-size="26">ReCal-VLA</text><rect x="305" y="360" width="156.2" height="29" rx="3" fill="#18756e"/><text x="476.2" y="384" font-size="24">44</text><text x="1033" y="385" text-anchor="middle" font-size="32" font-weight="700">84%</text>
+<text x="76" y="462" font-size="26">固定比例混合</text><rect x="305" y="437" width="284" height="29" rx="3" fill="#537588"/><text x="604" y="461" font-size="24">80</text><text x="1033" y="462" text-anchor="middle" font-size="32" font-weight="700">84%</text>
+<text x="76" y="539" font-size="26">纯真机训练</text><rect x="305" y="514" width="568" height="29" rx="3" fill="#537588"/><text x="888" y="538" font-size="24">160</text><text x="1033" y="539" text-anchor="middle" font-size="32" font-weight="700">86%</text>
+<path d="M76 571H1124" stroke="#b6c6bd"/>
+<text x="76" y="625" font-size="18" fill="#47655e">数据：Chang 等，ReCal-VLA，表 5　 ·　 各设置只训练一次　 ·　 本刊绘制 / CC BY 4.0</text>
+</g></svg>
